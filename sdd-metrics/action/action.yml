@@ -1,0 +1,17 @@
+name: "SDD Metrics"
+description: "Parse SDD spec files and learning events, output a metrics report"
+inputs:
+  path:
+    description: "Path to the SDD repository root"
+    required: false
+    default: "."
+  project:
+    description: "Project name for the report"
+    required: false
+    default: ""
+outputs:
+  report:
+    description: "JSON metrics report"
+runs:
+  using: "node20"
+  main: "index.js"
