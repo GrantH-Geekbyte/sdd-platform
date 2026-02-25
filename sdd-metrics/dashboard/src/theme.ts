@@ -1,7 +1,6 @@
 // WHY: Inline styles used throughout the dashboard to match the reference design
 // (docs/sdd-presentation.jsx). Porting 790 lines of inline styles to Tailwind
-// would be a rewrite, not a port. See SPEC-002 Risk 3. Tailwind remains
-// installed for all future non-dashboard pages.
+// would be a rewrite, not a port. See SPEC-002 Risk 3.
 
 export const C = {
   bg: "#0B1120",
@@ -33,6 +32,11 @@ export const FONT_STACK =
 
 export function tierColor(tier: string): string {
   const map: Record<string, string> = {
+    trivial: C.trivial,
+    standard: C.standard,
+    complex: C.complex,
+    critical: C.critical,
+    // WHY: Also match capitalized versions for display values
     Trivial: C.trivial,
     Standard: C.standard,
     Complex: C.complex,

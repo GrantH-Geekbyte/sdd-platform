@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { C, tierColor } from "./theme";
+import { C, tierColor } from "../theme.js";
 
 export function TierBadge({ tier, small }: { tier: string; small?: boolean }) {
   const c = tierColor(tier);
@@ -35,7 +35,7 @@ export function Tooltip({
   const [show, setShow] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
-  const handleEnter = (e: React.MouseEvent) => {
+  const handleEnter = (e: React.MouseEvent<HTMLSpanElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setPos({ x: rect.left + rect.width / 2, y: rect.top });
     setShow(true);
