@@ -317,11 +317,11 @@ Accompanied by a sample `Annotations` object showing gated/gateNote usage.
 
 | Stage | AI Time (Actual) | Human Estimate | Human Breakdown |
 |-------|------------------|----------------|-----------------|
-| **Spec Writing** | TBD | 1-1.5 hours | Analyze component structure (30m), design API (30m), write spec (20m) |
-| **Architecture Review** | TBD | 1 hour | Review component extraction plan, validate tsup multi-entry (30m), review type bridge (30m) |
-| **Implementation** | TBD | 8-12 hours | Move + refactor components (4h), type bridge + helpers (2h), tsup/package config (1h), sample data + demo page (1h), integration debug (2h) |
-| **Deployment** | TBD | 30 min | Verify build (15m), verify demo page (15m) |
-| **Total** | TBD | 11-15 hours | **AI Speedup: TBD** |
+| **Spec Writing** | 40 min | 1-1.5 hours | Analyze component structure (30m), design API (30m), write spec (20m) |
+| **Architecture Review** | 15 min | 1 hour | Review component extraction plan, validate tsup multi-entry (30m), review type bridge (30m) |
+| **Implementation** | 35 min | 8-12 hours | Move + refactor components (4h), type bridge + helpers (2h), tsup/package config (1h), sample data + demo page (1h), integration debug (2h) |
+| **Deployment** | 10 min | 30 min | Verify build (15m), verify demo page (15m) |
+| **Total** | 100 min | 11-15 hours | **AI Speedup: 6.6-9x** |
 
 ## Risk Register
 
