@@ -1,13 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { C } from "../theme.js";
 
+// WHY: `show` is kept as state (initialized to true) so consumers can later
+// re-introduce an entry animation if they want it, without rewriting the JSX.
+// The previous pattern was `useState(false) + useEffect(() => setTimeout(
+// setShow(true), 200))` to fade the diagram in on mount. That pattern hangs
+// silently at opacity:0 when the component is rendered under Astro hybrid
+// prerender + `client:load` hydration — SSR serializes the false state and
+// the post-hydration setTimeout doesn't reliably re-fire the state update.
+// Result: the diagram never appears for the user. See ESC-REACT-001 in the
+// downstream consumer (geekbyte.biz) for the full diagnosis. Default-true
+// state renders the diagram immediately on both SSR and client paths.
+
 export function PipelineDiagram() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    setTimeout(() => setShow(true), 200);
-  }, []);
+  const [show] = useState(true);
 
   const stages = [
     { label: "PM-Spec\nAgent", ai: true, final: false },

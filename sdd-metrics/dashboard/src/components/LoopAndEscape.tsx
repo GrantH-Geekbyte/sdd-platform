@@ -1,13 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { C } from "../theme.js";
 
+// WHY: See PipelineDiagram.tsx for the full rationale. Same bug class:
+// useState(false) + setTimeout-driven fade-in hangs silently under Astro
+// hybrid prerender + client:load. Default-true state renders immediately
+// on SSR and client paths. ESC-REACT-001 in the downstream consumer.
+
 export function LoopAndEscape() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    setTimeout(() => setShow(true), 900);
-  }, []);
+  const [show] = useState(true);
 
   return (
     <div style={{ opacity: show ? 1 : 0, transition: "opacity 0.8s", marginTop: 8 }}>
