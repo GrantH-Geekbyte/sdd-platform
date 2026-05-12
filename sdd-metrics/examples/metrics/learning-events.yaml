@@ -1,0 +1,22 @@
+events:
+  - id: CATCH-001
+    type: catch
+    spec: SPEC-002
+    gate: arch
+    description: Architecture review caught missing rate limiting on the analytics tracking endpoint
+    impact: Prevented potential abuse of the tracking API in production
+
+  - id: ESC-001
+    type: escape
+    spec: SPEC-002
+    severity: medium
+    gate: qa
+    description: Analytics events were double-counted when the API route retried on timeout
+    impact: Inflated event counts by ~15% for 3 hours until hotfix deployed
+
+  - id: GAP-001
+    type: gap
+    spec: SPEC-001
+    gate: spec
+    description: Spec did not document rollback procedure for region change
+    impact: No production impact, but would have delayed recovery if region caused issues

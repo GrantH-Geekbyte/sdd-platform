@@ -1,0 +1,68 @@
+{
+  "name": "@geekbyte/sdd-metrics",
+  "version": "0.2.0",
+  "description": "Parse SDD-structured repositories and produce normalized metrics reports, with optional React dashboard components",
+  "type": "module",
+  "main": "./dist/parser/src/index.cjs",
+  "module": "./dist/parser/src/index.js",
+  "types": "./dist/parser/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/parser/src/index.d.ts",
+      "import": "./dist/parser/src/index.js",
+      "require": "./dist/parser/src/index.cjs"
+    },
+    "./dashboard": {
+      "types": "./dist/dashboard/src/index.d.ts",
+      "import": "./dist/dashboard/src/index.js",
+      "require": "./dist/dashboard/src/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "sdd",
+    "spec-driven-development",
+    "metrics",
+    "parser",
+    "dashboard"
+  ],
+  "author": "GeekByte LLC",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GrantH-Geekbyte/sdd-platform",
+    "directory": "sdd-metrics"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "yaml": "^2.4.0"
+  }
+}
